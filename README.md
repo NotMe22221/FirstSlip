@@ -2,6 +2,8 @@
 
 Find the **first** wrong line in a worked math solution, fix it, then beat the same trap on a new problem.
 
+**Try it:** https://notme22221.github.io/FirstSlip/
+
 Built for ConstructEd 2026 (thematic fit: *Understand and Diagnose*). React + TypeScript + Vite.
 No login, no server, no paid API. Progress is saved only in the browser (`localStorage`).
 

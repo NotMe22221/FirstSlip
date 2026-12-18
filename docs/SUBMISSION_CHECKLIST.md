@@ -20,7 +20,7 @@ Note: the overview lists excluded countries/territories, but FAQ #4 says any int
 |---|---|---|
 | Brief write-up: problem, inspiration, solution, process, challenges, future plans | ◐ | `docs/WRITEUP_DRAFT.md` has every section; Inspiration and "What's next" need your words |
 | Public GitHub repository | ✅ | https://github.com/NotMe22221/FirstSlip (public, branch `main`). Commits use a repo-only identity (Karthik Uppala, GitHub noreply email). |
-| Prototype link | ☐ Optional, **you** | `npm run build` makes a static `dist/` folder you could host (e.g. GitHub Pages). Not deployed. |
+| Prototype link | ✅ | https://notme22221.github.io/FirstSlip/ (GitHub Pages). The `.github/workflows/deploy-pages.yml` workflow runs the tests, builds, and redeploys on every push to `main`. If a test fails, nothing is deployed. |
 | Demo video (no length limit) | ☐ **You** | Script: `docs/DEMO_PLAN.md` |
 
 ## Judging criteria and where the submission addresses them

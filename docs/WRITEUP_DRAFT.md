@@ -68,5 +68,5 @@ I used Claude Code (Anthropic's AI coding agent) to help build FirstSlip. Constr
 ## Links
 
 - GitHub: https://github.com/NotMe22221/FirstSlip
-- Live demo: [optional, if you host the `dist/` folder]
+- Live demo: https://notme22221.github.io/FirstSlip/
 - Video: [add after recording]
