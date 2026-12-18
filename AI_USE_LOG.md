@@ -37,6 +37,7 @@ At your request, Claude ran `git init` here and made the first commits, using a 
 - [ ] Read `docs/KEY_FUNCTIONS.md` and try the quiz, so you can explain the code yourself.
 - [ ] Work through `docs/SUBMISSION_CHECKLIST.md`.
 - [x] GitHub repo: https://github.com/NotMe22221/FirstSlip (public).
+- [x] MIT license added (`LICENSE`, `package.json`, README) at your request.
 - [x] Live prototype: https://notme22221.github.io/FirstSlip/ (GitHub Pages, set up by Claude at your request; redeploys on every push to `main`).
 - [ ] Submit on Devpost before Dec 28, 2026, 11:45 PM Central.
 - [ ] Note: `npm install` pulled the newest package versions (Vite 8, Vitest 5, TypeScript 7, React 19.3). They worked here; if a fresh install breaks later, use the versions in `package-lock.json`.

@@ -80,3 +80,7 @@ Squaring steps are checked as one-way (they may add solutions), and "check the a
 - `docs/SUBMISSION_CHECKLIST.md`: what the rules require, what proves each item, and what is still unverified
 - `docs/KEY_FUNCTIONS.md`: the three most important functions explained, with a short quiz
 - `AI_USE_LOG.md`: what Claude did vs. what you still need to do
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Karthik Uppala.
