@@ -24,7 +24,7 @@ Pre-submission review (same day, requested through the parent session):
 
 Claude did **not** publish, deploy, push, submit, create accounts, or contact anyone.
 
-At your request, Claude ran `git init` here and made the first local commits, using a repo-only git identity (your name and GitHub noreply email). Nothing has been pushed.
+At your request, Claude ran `git init` here and made the first commits, using a repo-only git identity (your name and GitHub noreply email). The repo is public at https://github.com/NotMe22221/FirstSlip.
 
 ## What you still need to do (not done or not verified)
 
@@ -36,6 +36,6 @@ At your request, Claude ran `git init` here and made the first local commits, us
 - [ ] Record the demo video (`docs/DEMO_PLAN.md`).
 - [ ] Read `docs/KEY_FUNCTIONS.md` and try the quiz, so you can explain the code yourself.
 - [ ] Work through `docs/SUBMISSION_CHECKLIST.md`.
-- [ ] Create an empty GitHub repo and push this local repo to it, if you want to link it. Optionally host `dist/` as a prototype link.
+- [x] GitHub repo: https://github.com/NotMe22221/FirstSlip (public). Optionally host `dist/` as a prototype link.
 - [ ] Submit on Devpost before Dec 28, 2026, 11:45 PM Central.
 - [ ] Note: `npm install` pulled the newest package versions (Vite 8, Vitest 5, TypeScript 7, React 19.3). They worked here; if a fresh install breaks later, use the versions in `package-lock.json`.

@@ -19,7 +19,7 @@ Note: the overview lists excluded countries/territories, but FAQ #4 says any int
 | Item | Status | What proves it |
 |---|---|---|
 | Brief write-up: problem, inspiration, solution, process, challenges, future plans | ◐ | `docs/WRITEUP_DRAFT.md` has every section; Inspiration and "What's next" need your words |
-| Public GitHub repository | ◐ Local repo ready; push is **you** | `git init` done and committed on branch `main`, with a repo-only identity (Karthik Uppala, GitHub noreply email). Nothing is pushed: create an empty GitHub repo, then add it as `origin` and push. |
+| Public GitHub repository | ✅ | https://github.com/NotMe22221/FirstSlip (public, branch `main`). Commits use a repo-only identity (Karthik Uppala, GitHub noreply email). |
 | Prototype link | ☐ Optional, **you** | `npm run build` makes a static `dist/` folder you could host (e.g. GitHub Pages). Not deployed. |
 | Demo video (no length limit) | ☐ **You** | Script: `docs/DEMO_PLAN.md` |
 
