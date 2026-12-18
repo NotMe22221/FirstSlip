@@ -9,7 +9,7 @@ Tool: Claude Code (Claude Opus 5.5), Dec 17, 2026. ConstructEd 2026 rules allow 
 - Wrote all code in `src/`: notebook UI, find → fix → same-trap flow, keyboard shortcuts, local saving, retakes, progress page.
 - Wrote the 12 original problems (plus the brief's starter), all explanations, fix questions and twin problems.
 - Wrote a small math checker (no `eval`) and the tests, including the answer-key checks.
-- Ran `npm test` and `npm run build`. Latest run: 124 passed, build succeeded.
+- Ran `npm test` and `npm run build`. Latest run: 127 passed, build succeeded.
 - Opened the app in a browser at 375 px (phone size) and 1280 px wide to check the layout. The note appears under the chosen line on a phone and beside it on desktop.
 - Drafted `README.md`, `docs/DEMO_PLAN.md`, `docs/WRITEUP_DRAFT.md`, and this log.
 
@@ -25,6 +25,17 @@ Pre-submission review (same day, requested through the parent session):
 Claude did **not** publish, deploy, push, submit, create accounts, or contact anyone.
 
 At your request, Claude ran `git init` here and made the first commits, using a repo-only git identity (your name and GitHub noreply email). The repo is public at https://github.com/NotMe22221/FirstSlip.
+
+## Judging pass (Dec 17, 2026)
+
+Claude re-read the judging criteria and scored the project in `docs/JUDGING_REVIEW.md`. Claude then:
+- added the "carries the slip" marking on lines after the slip;
+- added the Find → Fix → Same trap step indicator, which never reveals whether a problem has a slip;
+- added a tagline;
+- rewrote the first screen of the README and the write-up;
+- added a trap catalog checked by a new test, and an Evaluation and planning section.
+
+No demo data was added. 127 tests pass, and the build succeeds.
 
 ## What you still need to do (not done or not verified)
 

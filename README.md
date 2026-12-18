@@ -2,10 +2,22 @@
 
 Find the **first** wrong line in a worked math solution, fix it, then beat the same trap on a new problem.
 
-**Try it:** https://notme22221.github.io/FirstSlip/
+**Try it (phone or laptop):** https://notme22221.github.io/FirstSlip/
 
-Built for ConstructEd 2026 (thematic fit: *Understand and Diagnose*). React + TypeScript + Vite.
-No login, no server, no paid API. Progress is saved only in the browser (`localStorage`).
+Most practice checks the final answer. FirstSlip trains the skill that answer-checking skips: reading a solution line by line and finding **where** it first goes wrong.
+
+| Step | What the learner does |
+|---|---|
+| 1. Find the slip | Tap the first line that doesn't follow from the line above, or "All steps are valid". A later pick explains that it *does* follow, and lets them try again. |
+| 2. Fix the line | Choose the correct replacement. Every wrong choice is explained. |
+| 3. Same trap, new problem | Solve a fresh problem one line at a time, with the same trap waiting as one of the choices. |
+
+- 13 problems: distribution, inequalities and radicals, including 3 fully correct solutions.
+- Every answer key is checked from the math itself by an eval-free checker in the tests (127 tests).
+- No login, no server, no paid API, no demo data. Progress stays in the browser (`localStorage`).
+- Keyboard: digits pick lines, `A` = all valid, `a`–`d` pick options, `?` shows all shortcuts.
+
+Built for ConstructEd 2026 (thematic fit: *Understand and Diagnose*). React + TypeScript + Vite. Write-up draft: [docs/WRITEUP_DRAFT.md](docs/WRITEUP_DRAFT.md).
 
 ## Run it locally
 

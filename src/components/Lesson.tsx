@@ -91,6 +91,7 @@ export function Lesson({ problem: p, session: s, history, dispatch }: Props) {
           Choose the <strong>first</strong> line that does not follow from the line above it. If every line is fine,
           choose “All steps are valid”.
         </p>
+        <Stepper p={p} s={s} />
       </header>
 
       <SpotSection p={p} s={s} dispatch={dispatch} />
@@ -105,6 +106,41 @@ export function Lesson({ problem: p, session: s, history, dispatch }: Props) {
 
       {s.phase === 'done' && <DoneSection p={p} s={s} history={history} dispatch={dispatch} headingRef={doneRef} />}
     </article>
+  );
+}
+
+/**
+ * Find → Fix → Same trap. It looks the same for every problem until the slip question is
+ * answered, so it never reveals whether a problem has a slip.
+ */
+function Stepper({ p, s }: { p: Problem; s: Session }) {
+  const order: Session['phase'][] = ['spot', 'fix', 'twin', 'done'];
+  const at = order.indexOf(s.phase);
+  const noSlip = p.firstError === null && spotSolved(s);
+  const steps = [
+    { label: 'Find the slip', phase: 0 },
+    { label: 'Fix the line', phase: 1 },
+    { label: 'Same trap, new problem', phase: 2 },
+  ];
+  return (
+    <ol className="stepper" aria-label="Lesson steps">
+      {steps.map((st) => {
+        const skipped = noSlip && st.phase > 0;
+        const done = !skipped && (at > st.phase || (st.phase === 0 && spotSolved(s)));
+        const current = !done && !skipped && at === st.phase;
+        const state = skipped ? 'skipped' : done ? 'done' : current ? 'current' : 'todo';
+        return (
+          <li key={st.label} className={`step step-${state}`} aria-current={current ? 'step' : undefined}>
+            <span className="step-dot" aria-hidden="true">
+              {done ? '✓' : st.phase + 1}
+            </span>
+            {st.label}
+            {skipped && <span className="sr-only"> (not needed: no slip)</span>}
+            {done && <span className="sr-only"> (done)</span>}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -128,7 +164,14 @@ function SpotSection({ p, s, dispatch }: { p: Problem; s: Session; dispatch: (a:
         {p.lines.map((line, i) => {
           const picked = s.spotPicks.includes(i);
           const result = picked ? gradeSpot(p, i) : null;
-          const rowClass = ['line-row', result === 'found' ? 'is-slip' : '', result === 'follows' ? 'is-follows' : '']
+          // Once the slip is found, lines after it are shown as "follows, but carries the slip".
+          const inherited = solved && p.firstError !== null && i > p.firstError;
+          const rowClass = [
+            'line-row',
+            result === 'found' ? 'is-slip' : '',
+            result === 'follows' && !inherited ? 'is-follows' : '',
+            inherited ? 'is-inherited' : '',
+          ]
             .filter(Boolean)
             .join(' ');
           return (
@@ -159,10 +202,16 @@ function SpotSection({ p, s, dispatch }: { p: Problem; s: Session; dispatch: (a:
                 {picked && last === i && (
                   <p className={`note ${result === 'found' ? 'note-slip' : 'note-follows'}`}>{spotFeedback(p, i)}</p>
                 )}
-                {picked && last !== i && result === 'follows' && (
+                {picked && last !== i && result === 'follows' && !inherited && (
                   <p className="note note-follows note-compact">✓ follows from line {lineNumber(i - 1)}</p>
                 )}
-                {solved && !picked && i > 0 && <p className="note note-review">{line.note}</p>}
+                {inherited && last !== i && (
+                  <p className="note note-inherited">
+                    Follows from line {lineNumber(i - 1)} ({line.note.charAt(0).toLowerCase() + line.note.slice(1).replace(/\.$/, '')}), but it
+                    carries the slip from line {lineNumber(p.firstError!)}.
+                  </p>
+                )}
+                {solved && !picked && !inherited && i > 0 && <p className="note note-review">{line.note}</p>}
               </div>
             </li>
           );

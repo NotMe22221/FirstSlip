@@ -30,14 +30,14 @@ Note: the overview lists excluded countries/territories, but FAQ #4 says any int
 |---|---|---|
 | Clarity and significance of the educational problem | 30% | Write-up: "The educational problem" (add your own observation) |
 | Creativity and originality | 25% | Find the *first* slip, then fix it, then face the same trap again; 12 original problems |
-| Quality of solution or prototype | 25% | Working app; 124 tests; build passes; answer keys checked from the math |
+| Quality of solution or prototype | 25% | Working app; 127 tests; build passes; answer keys checked from the math |
 | Depth of evaluation and planning | 20% | Blank classmate table and honest limits in the write-up. **Only real results count.** |
 
 ## Pre-submission checks done by Claude (Dec 17, 2026)
 
 | Check | Result |
 |---|---|
-| `npm test` | ✅ 124 passed (4 files) |
+| `npm test` | ✅ 127 passed (5 files) |
 | `npm run build` | ✅ succeeded |
 | No demo or seeded data | ✅ A fresh browser starts at "0 of 13 finished" with empty history. A test proves it; also checked by hand in the dev and production builds after clearing storage. The only fictional data is inside `src/test/` (fixed timestamps and picks used by tests). |
 | Main flow from cleared storage | ✅ find slip (wrong picks, then right) → fix → same-trap problem → finish → progress saved → retake → reload keeps progress → fully correct example → My progress page. Done with mouse and keyboard. |

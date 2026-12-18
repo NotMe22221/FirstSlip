@@ -437,6 +437,70 @@ sup {
   margin-top: 1rem;
 }
 
+.tagline {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Find → Fix → Same trap */
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.step-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid #b9c2ce;
+  font-size: 0.8rem;
+  background: white;
+}
+.step-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+.step-current .step-dot {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+.step-done .step-dot {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+.step-skipped {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Lines after the slip: they follow from the line above but carry the earlier mistake. */
+.is-inherited button.eq {
+  border-color: #e8c2be;
+  border-style: dashed;
+  background: #fff7f6;
+  color: #7a3b35;
+}
+.note-inherited {
+  border-color: #e8a0a0;
+  background: #fff7f6;
+  font-size: 0.92rem;
+}
+
 /* ── Phones ──────────────────────────────────────────── */
 @media (max-width: 680px) {
   :root {

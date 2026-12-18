@@ -109,9 +109,12 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1 className="brand">
-          First<span>Slip</span>
-        </h1>
+        <div>
+          <h1 className="brand">
+            First<span>Slip</span>
+          </h1>
+          <p className="tagline">Find the first wrong line in a worked solution. Then fix it, and beat the same trap again.</p>
+        </div>
         <nav className="tabs" aria-label="Views">
           <button type="button" aria-pressed={view === 'lesson'} onClick={() => setView('lesson')}>
             Practice

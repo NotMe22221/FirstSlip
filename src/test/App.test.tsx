@@ -47,6 +47,37 @@ describe('App: fresh start', () => {
   });
 });
 
+describe('App: step indicator and the slip moment', () => {
+  const stepperText = () => screen.getByRole('list', { name: 'Lesson steps' }).textContent;
+
+  it('the step indicator looks the same for slip and no-slip problems until answered', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const onSlipProblem = stepperText();
+    await user.selectOptions(screen.getByLabelText('Problem'), 'dist-valid');
+    expect(stepperText()).toBe(onSlipProblem);
+    await user.keyboard('a');
+    expect(stepperText()).toMatch(/not needed: no slip/);
+  });
+
+  it('after the slip is found, later lines are marked as carrying the slip', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.queryByText(/carries the slip/)).not.toBeInTheDocument();
+    await user.click(lineButton(4));
+    await user.click(lineButton(2));
+    const row3 = lineButton(3).closest('li')!;
+    const row4 = lineButton(4).closest('li')!;
+    expect(row3).toHaveClass('is-inherited');
+    expect(row4).toHaveClass('is-inherited');
+    expect(within(row3).getByText(/Follows from line 2 \(add 6 to both sides\), but it carries the slip from line 2/)).toBeInTheDocument();
+    expect(within(row4).getByText(/carries the slip from line 2/)).toBeInTheDocument();
+    expect(lineButton(2).closest('li')).toHaveClass('is-slip');
+    const current = screen.getByRole('list', { name: 'Lesson steps' }).querySelector('[aria-current="step"]');
+    expect(current).toBeNull(); // step 1 done, step 2 not started until Continue
+  });
+});
+
 describe('App (starter problem)', () => {
   it('shows the four starter lines and an "All steps are valid" choice, with no solution shown', () => {
     render(<App />);
