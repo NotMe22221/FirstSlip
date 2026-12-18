@@ -19,7 +19,7 @@ Note: the overview lists excluded countries/territories, but FAQ #4 says any int
 | Item | Status | What proves it |
 |---|---|---|
 | Brief write-up: problem, inspiration, solution, process, challenges, future plans | ◐ | `docs/WRITEUP_DRAFT.md` has every section; Inspiration and "What's next" need your words |
-| Public GitHub repository | ☐ **You** | The folder is **not** a git repo yet. Create a repo and push it yourself if you want this link. After `git init`, before the first commit, run `git config user.name "Karthik Uppala"` and `git config user.email "209720632+NotMe22221@users.noreply.github.com"` (repo-only, so your work email stays out of the history). |
+| Public GitHub repository | ◐ Local repo ready; push is **you** | `git init` done and committed on branch `main`, with a repo-only identity (Karthik Uppala, GitHub noreply email). Nothing is pushed: create an empty GitHub repo, then add it as `origin` and push. |
 | Prototype link | ☐ Optional, **you** | `npm run build` makes a static `dist/` folder you could host (e.g. GitHub Pages). Not deployed. |
 | Demo video (no length limit) | ☐ **You** | Script: `docs/DEMO_PLAN.md` |
 
